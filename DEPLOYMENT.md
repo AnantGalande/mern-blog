@@ -104,120 +104,70 @@ Visit `http://localhost:3000`
 
 ---
 
-### Step 2 — Connect to EC2
 
-```bash
-# On your LOCAL machine (Mac/Linux):
-chmod 400 blog-key.pem
-ssh -i blog-key.pem ubuntu@<YOUR-EC2-PUBLIC-IP>
 
-# On Windows: Use PuTTY or Git Bash
-```
 
----
+Launch EC2 Instance
+• OS: Amazon Linux / Ubuntu
+• Instance: t2.micro
+• Key pair: download .pem
+Security Group (IMPORTANT)
+SSH (22) → 0.0.0.0/0
+HTTP (80) → 0.0.0.0/0
+Custom TCP (3000) → 0.0.0.0/0
+1. Connect to EC2
+    cd Downloads
+    chmod 400 key.pem
+    ssh -i key.pem ec2-user@your-public-ip
+Connects your local system to the cloud server securely.
 
-### Step 3 — Install Node.js on EC2
+3. Install Node.js & Git
+    sudo yum install nodejs git -y
+Installs required software to run and download the project.
 
-```bash
-# Update packages
-sudo apt update && sudo apt upgrade -y
+5. Clone Project from GitHub
+    git clone https://github.com/AnantGalande/mern-blog.git
+    cd mern-blog
+Downloads your project code into the EC2 server.
+   
+7. Fix package.json (IMPORTANT)
+    nano package.json
+Removes recursive install script to prevent infinite npm loop.
+   
+9. Install Backend Dependencies
+    npm install
+Installs Node.js packages required for backend.
+   
+11. Install Frontend Dependencies
+    cd client
+    npm install
+    cd ..
+Installs React frontend dependencies.
 
-# Install Node.js 20 (LTS)
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
-sudo apt install -y nodejs
+13. Create .env File
+    nano .env
+    MONGO_URI=your_mongodb_connection_string
+Stores MongoDB connection securely for backend use.
 
-# Verify
-node -v    # should show v20.x.x
-npm -v     # should show 10.x.x
-```
+15. Build React App
+    npm run build
+Converts React code into production-ready static files.
 
----
+17. Run Server
+    node server/server.js
+Starts backend server and serves frontend.
 
-### Step 4 — Upload Project to EC2
+19. Open in Browser
+    http://your-public-ip:3000
+Access your deployed web application.
 
-**Option A: Git (Recommended)**
-```bash
-# On EC2:
-sudo apt install -y git
-git clone https://github.com/YOUR_USERNAME/mern-blog.git
-cd mern-blog
-```
 
-**Option B: SCP from local machine**
-```bash
-# On LOCAL machine:
-scp -i blog-key.pem -r ./mern-blog ubuntu@<EC2-IP>:~/mern-blog
-```
 
----
 
-### Step 5 — Configure Environment
 
-```bash
-# On EC2, inside the project folder:
-cd ~/mern-blog
-nano .env
-```
 
-Paste (replace with your real Atlas URI):
-```
-PORT=3000
-MONGO_URI=mongodb+srv://bloguser:YourPassword123@cluster0.xxxxx.mongodb.net/mernblog?retryWrites=true&w=majority
-```
-Save: `Ctrl+X` → `Y` → `Enter`
 
----
 
-### Step 6 — Install & Build
-
-```bash
-# Install backend dependencies
-npm install
-
-# Install frontend dependencies + build React
-cd client && npm install && npm run build && cd ..
-
-# Verify build was created
-ls client/dist    # should show index.html, assets/, etc.
-```
-
----
-
-### Step 7 — Start the Server
-
-```bash
-node server/server.js
-```
-
-You should see:
-```
-✅ Connected to MongoDB Atlas
-🚀 Server running on http://localhost:3000
-```
-
-Visit: `http://<YOUR-EC2-PUBLIC-IP>:3000`
-
----
-
-### Step 8 — Keep Running with PM2 (Optional but Recommended)
-
-```bash
-# Install PM2 globally
-sudo npm install -g pm2
-
-# Start app with PM2
-pm2 start server/server.js --name mern-blog
-
-# Auto-restart on reboot
-pm2 startup
-pm2 save
-
-# Useful PM2 commands
-pm2 status          # check running processes
-pm2 logs mern-blog  # view logs
-pm2 restart mern-blog
-pm2 stop mern-blog
-```
 
 ---
 
