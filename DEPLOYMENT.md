@@ -119,47 +119,47 @@ Custom TCP (3000) → 0.0.0.0/0
     cd Downloads
     chmod 400 key.pem
     ssh -i key.pem ec2-user@your-public-ip
-Connects your local system to the cloud server securely.
+(Connects your local system to the cloud server securely.)
 
 3. Install Node.js & Git
     sudo yum install nodejs git -y
-Installs required software to run and download the project.
+(Installs required software to run and download the project.)
 
 5. Clone Project from GitHub
     git clone https://github.com/AnantGalande/mern-blog.git
     cd mern-blog
-Downloads your project code into the EC2 server.
+(Downloads your project code into the EC2 server.)
    
 7. Fix package.json (IMPORTANT)
     nano package.json
-Removes recursive install script to prevent infinite npm loop.
+(Removes recursive install script to prevent infinite npm loop.)
    
 9. Install Backend Dependencies
     npm install
-Installs Node.js packages required for backend.
+(Installs Node.js packages required for backend.)
    
 11. Install Frontend Dependencies
     cd client
     npm install
     cd ..
-Installs React frontend dependencies.
+(Installs React frontend dependencies.)
 
 13. Create .env File
     nano .env
     MONGO_URI=your_mongodb_connection_string
-Stores MongoDB connection securely for backend use.
+(Stores MongoDB connection securely for backend use.)
 
 15. Build React App
     npm run build
-Converts React code into production-ready static files.
+(Converts React code into production-ready static files.)
 
 17. Run Server
     node server/server.js
-Starts backend server and serves frontend.
+(Starts backend server and serves frontend.)
 
 19. Open in Browser
     http://your-public-ip:3000
-Access your deployed web application.
+(Access your deployed web application.)
 
 
 
